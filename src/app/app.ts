@@ -1,17 +1,10 @@
 import { Component } from '@angular/core';
-import { HrLoginComponent } from './hr-login/hr-login';
-import { AddEmployeeComponent } from './add-employee/add-employee';
-import { DashboardComponent } from './dashboard/dashboard';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    HrLoginComponent,        // 
-    AddEmployeeComponent,    // 
-    DashboardComponent       
-  ],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [RouterOutlet],
+  templateUrl: './app.html'
 })
 export class AppComponent {}

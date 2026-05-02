@@ -1,13 +1,21 @@
-<h3>Employee List</h3>
+<div class="container">
+  <div class="card">
+    <h2>Dashboard</h2>
 
-<ul class="list-group">
-  <li class="list-group-item d-flex justify-content-between align-items-center"
-      *ngFor="let emp of employees">
+    <button (click)="logout()">Logout</button>
 
-    {{emp.name}}
+    <h3>Add Employee</h3>
+    <input [(ngModel)]="name" placeholder="Name">
+    <input [(ngModel)]="username" placeholder="Username">
+    <input [(ngModel)]="password" placeholder="Password">
+    <button (click)="add()">Add</button>
 
-    <button class="btn btn-danger btn-sm" (click)="delete(emp.id)">
-      Delete
-    </button>
-  </li>
-</ul>
+    <h3>Employee List</h3>
+    <div *ngFor="let emp of employees" style="margin-top:10px;">
+      {{ emp.name }} - {{ emp.username }}
+      <button style="background:red; width:auto; margin-left:10px;" (click)="delete(emp.id)">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

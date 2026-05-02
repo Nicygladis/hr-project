@@ -9,7 +9,7 @@ import { EmployeeService } from '../employee-service';
   templateUrl: './add-employee.html',
   styleUrl: './add-employee.css'
 })
-export class AddEmployeeComponent {   // ✅ IMPORTANT
+export class AddEmployeeComponent {
 
   name = '';
   username = '';
@@ -19,7 +19,7 @@ export class AddEmployeeComponent {   // ✅ IMPORTANT
 
   add() {
     const newEmp = {
-      id: Math.random(),
+      id: Date.now(),
       name: this.name,
       username: this.username,
       password: this.password
@@ -27,5 +27,9 @@ export class AddEmployeeComponent {   // ✅ IMPORTANT
 
     this.empService.addEmployee(newEmp);
     alert("Employee Added");
+
+    this.name = '';
+    this.username = '';
+    this.password = '';
   }
 }

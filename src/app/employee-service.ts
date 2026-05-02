@@ -1,24 +1,24 @@
 import { Injectable } from '@angular/core';
-import { Employee } from './employee';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmployeeService {
 
-  employees: Employee[] = [
-    { id: 1, name: 'John', username: 'john', password: '123' }
-  ];
+  private key = 'employees';
 
   getEmployees() {
-    return this.employees;
+    return JSON.parse(localStorage.getItem(this.key) || '[]');
   }
 
-  addEmployee(emp: Employee) {   
-    this.employees.push(emp);
+  addEmployee(emp: any) {
+    const list = this.getEmployees();
+    list.push(emp);
+    localStorage.setItem(this.key, JSON.stringify(list));
   }
 
   deleteEmployee(id: number) {
-    this.employees = this.employees.filter(e => e.id !== id);
+    const list = this.getEmployees().filter((e: any) => e.id !== id);
+    localStorage.setItem(this.key, JSON.stringify(list));
   }
 }
